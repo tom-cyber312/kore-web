@@ -412,12 +412,22 @@ document.addEventListener('DOMContentLoaded', () => {
       let html = '';
       cart.forEach((item, index) => {
         const brandShort = item.name.substring(0, 3).toUpperCase();
+        const detailParts = [];
+        if (item.talle) detailParts.push(item.talle);
+        if (item.color) detailParts.push(item.color);
+        if (item.marca) detailParts.push(item.marca);
+        if (item.espalda) detailParts.push('Espalda: ' + item.espalda);
+        if (item.pecho) detailParts.push('Pecho: ' + item.pecho);
+        if (item.manga) detailParts.push('Mangas: ' + item.manga);
+        if (item.parteBaja) detailParts.push('Parte baja: ' + item.parteBaja);
+        if (item.corte) detailParts.push('Corte: ' + item.corte);
+        const detailText = detailParts.join(' / ');
         html += `
           <div class="cart-item">
             <div class="cart-item__image"><span>${brandShort}</span></div>
             <div class="cart-item__info">
               <div class="cart-item__name">${item.name}</div>
-              <div class="cart-item__detail">${item.talle}${item.color ? ' / ' + item.color : ''}${item.marca ? ' / ' + item.marca : ''}${item.espalda ? ' / Espalda: ' + item.espalda : ''}${item.pecho ? ' / Pecho: ' + item.pecho : ''}${item.manga ? ' / Mangas: ' + item.manga : ''}${item.parteBaja ? ' / Parte baja: ' + item.parteBaja : ''}${item.corte ? ' / Corte: ' + item.corte : ''}</div>
+              <div class="cart-item__detail">${detailText}</div>
               <div class="cart-item__price">$${(item.price * item.qty).toLocaleString('es-AR')}</div>
             </div>
             <div class="cart-item__qty">
@@ -511,7 +521,17 @@ document.addEventListener('DOMContentLoaded', () => {
     let msg = 'Hola! Quiero hacer un pedido desde KØRE:\n\n';
     cart.forEach(item => {
       const cat = getCategoryLabel(item);
-      msg += '- [' + (cat || 'Prenda') + '] ' + item.name + ' (Talle: ' + item.talle + (item.color ? ', Color: ' + item.color : '') + (item.marca ? ', Marca: ' + item.marca : '') + (item.espalda ? ', Espalda: ' + item.espalda : '') + (item.pecho ? ', Pecho: ' + item.pecho : '') + (item.manga ? ', Mangas: ' + item.manga : '') + (item.parteBaja ? ', Parte baja: ' + item.parteBaja : '') + (item.corte ? ', Corte: ' + item.corte : '') + ') x' + item.qty + ' — $' + (item.price * item.qty).toLocaleString('es-AR') + '\n';
+      const parts = [];
+      if (item.talle) parts.push('Talle: ' + item.talle);
+      if (item.color) parts.push('Color: ' + item.color);
+      if (item.marca) parts.push('Marca: ' + item.marca);
+      if (item.espalda) parts.push('Espalda: ' + item.espalda);
+      if (item.pecho) parts.push('Pecho: ' + item.pecho);
+      if (item.manga) parts.push('Mangas: ' + item.manga);
+      if (item.parteBaja) parts.push('Parte baja: ' + item.parteBaja);
+      if (item.corte) parts.push('Corte: ' + item.corte);
+      const detailText = parts.length ? ' (' + parts.join(', ') + ')' : '';
+      msg += '- [' + (cat || 'Prenda') + '] ' + item.name + detailText + ' x' + item.qty + ' — $' + (item.price * item.qty).toLocaleString('es-AR') + '\n';
     });
     const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
     let discount = 0;
@@ -840,9 +860,9 @@ document.addEventListener('DOMContentLoaded', () => {
   'gorra-supreme-skel-negra': { brand: 'Supreme', name: 'Supreme Skeleton negra 7 1/2 59.6cm', price: 40000, watermark: 'SUP', category: 'gorras', noColors: true, sizes: ['Único'], images: ['img/sup-skel-neg-gorra-1.png','img/sup-skel-neg-gorra-2.png'] },
   'gorra-supreme-skel-camo': { brand: 'Supreme', name: 'Supreme Skeleton camuflada 7 1/2 59.6cm', price: 40000, watermark: 'SUP', category: 'gorras', noColors: true, sizes: ['Único'], images: ['img/sup-skel-camo-gorra-1.png','img/sup-skel-camo-gorra-2.png'] },
   // Medias
-  'medias-nike-g5': { brand: 'Nike', name: 'Medias Nike g5', price: 20000, watermark: 'NK', category: 'medias', noColors: true, sizes: ['Único'], images: ['img/med-nik-g5-1.png'] },
-  'medias-adidas-g5': { brand: 'Adidas', name: 'Medias Adidas g5', price: 20000, watermark: 'ADI', category: 'medias', noColors: true, sizes: ['Único'], images: ['img/med-adi-g5-1.png'] },
-  'medias-original': { brand: 'Medias', name: 'Medias calidad original', price: 20000, watermark: 'MED', category: 'medias', noColors: true, sizes: ['Único'], hasMarca: true, marcas: ['Nike', 'Adidas'], images: ['img/med-orig-1.png'] },
+  'medias-nike-g5': { brand: 'Nike', name: 'Medias Nike g5', price: 20000, watermark: 'NK', category: 'medias', noColors: true, noSize: true, sizes: ['Único'], images: ['img/med-nik-g5-1.png'] },
+  'medias-adidas-g5': { brand: 'Adidas', name: 'Medias Adidas g5', price: 20000, watermark: 'ADI', category: 'medias', noColors: true, noSize: true, sizes: ['Único'], images: ['img/med-adi-g5-1.png'] },
+  'medias-original': { brand: 'Medias', name: 'Medias calidad original', price: 20000, watermark: 'MED', category: 'medias', noColors: true, noSize: true, sizes: ['Único'], hasMarca: true, marcas: ['Nike', 'Adidas'], images: ['img/med-orig-1.png'] },
     'short-doble-negro': { brand: 'Shorts', name: 'Short doble cintura negro', price: 25000, watermark: 'SHT', category: 'shorts', noCorte: true, noColors: true, fixedColor: 'Negro', images: ['img/short-dob-neg-1.png','img/short-dob-neg-2.png'] },
     'short-doble-gris': { brand: 'Shorts', name: 'Short doble cintura gris', price: 25000, watermark: 'SHT', category: 'shorts', noCorte: true, noColors: true, fixedColor: 'Gris', images: ['img/short-dob-gris-1.png','img/short-dob-gris-2.png'] },
     'short-doble-blanco': { brand: 'Shorts', name: 'Short doble cintura blanca', price: 25000, watermark: 'SHT', category: 'shorts', noCorte: true, noColors: true, fixedColor: 'Blanco', images: ['img/short-dob-blan-1.png'] },
@@ -1593,6 +1613,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
       updateModalPrice();
 
+      const talleSelectorEl = document.getElementById('talleSelector');
+      if (talleSelectorEl) {
+        talleSelectorEl.style.display = data.noSize ? 'none' : '';
+      }
+
       const qtySelectorModal = document.querySelector('.modal-qty');
       if (qtySelectorModal) {
         if (data.category === 'gorras') {
@@ -1720,11 +1745,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const activeParteBaja = document.querySelector('.parte-baja-selector .diseno-btn.active');
       const activeCorte = document.querySelector('.corte-selector .diseno-btn.active');
       const activeMarca = document.querySelector('.marca-selector .diseno-btn.active');
-      if (!activeSize) {
+      const noSize = !!currentModalProduct.noSize;
+      if (!activeSize && !noSize) {
         showToast('Sin stock en ese color y corte');
         return;
       }
-      const talle = activeSize.dataset.size;
+      const talle = noSize || !activeSize ? '' : activeSize.dataset.size;
       let color = activeColor ? activeColor.dataset.color : (currentModalProduct.fixedColor || (currentModalProduct.noColors ? '' : 'Negro'));
       const marca = activeMarca ? activeMarca.dataset.marca : '';
       if (activeDiseno) {
