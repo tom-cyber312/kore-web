@@ -550,7 +550,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (paymentMethod === 'Transferencia') {
       msg += '\nAlias: kore.arg';
       msg += '\nA nombre de: Tomas Martin Rodriguez';
-      msg += '\nEmpresa: Naranja X';
+      msg += '\nEmpresa: Mercado Pago';
       msg += '\nPaso comprobante por WhatsApp';
     }
     return msg;
