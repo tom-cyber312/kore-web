@@ -166,7 +166,8 @@ document.addEventListener('DOMContentLoaded', () => {
     camperas: ['drop-04', 'chrome-heart', 'hellstar', 'trapstar', 'nocta', 'corteiz', 'jordan', 'nike', 'adidas', 'maison-margiela', 'comme-des-garcons', 'acne-studios', 'essentials', 'bape'],
     basicos: ['remeras', 'pantalones', 'camperas', 'shorts'],
     shorts: ['doble-cintura', 'nike', 'nike-x-stussy', 'adidas', 'dog-running', 'acne-studios', 'essentials', 'maison-margiela', 'comme-des-garcons', 'syna', 'corteiz', 'bape'],
-    gorras: ['supreme', 'chrome-heart']
+    gorras: ['supreme', 'chrome-heart'],
+    medias: ['nike', 'adidas', 'original']
   };
 
   const subcategoryLabels = {
@@ -195,7 +196,8 @@ document.addEventListener('DOMContentLoaded', () => {
     'essentials': 'Essentials',
     'dog-running': 'Dog Running',
     'syna': 'Syna Word',
-    'gorras': 'Gorras'
+    'gorras': 'Gorras',
+    'original': 'Calidad original'
   };
 
   function buildSubfilters(category) {
@@ -415,7 +417,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="cart-item__image"><span>${brandShort}</span></div>
             <div class="cart-item__info">
               <div class="cart-item__name">${item.name}</div>
-              <div class="cart-item__detail">${item.talle} / ${item.color}${item.espalda ? ' / Espalda: ' + item.espalda : ''}${item.pecho ? ' / Pecho: ' + item.pecho : ''}${item.manga ? ' / Mangas: ' + item.manga : ''}${item.parteBaja ? ' / Parte baja: ' + item.parteBaja : ''}${item.corte ? ' / Corte: ' + item.corte : ''}</div>
+              <div class="cart-item__detail">${item.talle}${item.color ? ' / ' + item.color : ''}${item.marca ? ' / ' + item.marca : ''}${item.espalda ? ' / Espalda: ' + item.espalda : ''}${item.pecho ? ' / Pecho: ' + item.pecho : ''}${item.manga ? ' / Mangas: ' + item.manga : ''}${item.parteBaja ? ' / Parte baja: ' + item.parteBaja : ''}${item.corte ? ' / Corte: ' + item.corte : ''}</div>
               <div class="cart-item__price">$${(item.price * item.qty).toLocaleString('es-AR')}</div>
             </div>
             <div class="cart-item__qty">
@@ -490,7 +492,8 @@ document.addEventListener('DOMContentLoaded', () => {
       'camperas': 'Campera',
       'shorts': 'Short',
       'basicos': 'Básico',
-      'gorras': 'Gorra'
+      'gorras': 'Gorra',
+      'medias': 'Medias'
     };
     const name = typeof item === 'string' ? item : (item && item.name);
     const category = (item && item.category) || '';
@@ -508,7 +511,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let msg = 'Hola! Quiero hacer un pedido desde KØRE:\n\n';
     cart.forEach(item => {
       const cat = getCategoryLabel(item);
-      msg += '- [' + (cat || 'Prenda') + '] ' + item.name + ' (Talle: ' + item.talle + ', Color: ' + item.color + (item.espalda ? ', Espalda: ' + item.espalda : '') + (item.pecho ? ', Pecho: ' + item.pecho : '') + (item.manga ? ', Mangas: ' + item.manga : '') + (item.parteBaja ? ', Parte baja: ' + item.parteBaja : '') + (item.corte ? ', Corte: ' + item.corte : '') + ') x' + item.qty + ' — $' + (item.price * item.qty).toLocaleString('es-AR') + '\n';
+      msg += '- [' + (cat || 'Prenda') + '] ' + item.name + ' (Talle: ' + item.talle + (item.color ? ', Color: ' + item.color : '') + (item.marca ? ', Marca: ' + item.marca : '') + (item.espalda ? ', Espalda: ' + item.espalda : '') + (item.pecho ? ', Pecho: ' + item.pecho : '') + (item.manga ? ', Mangas: ' + item.manga : '') + (item.parteBaja ? ', Parte baja: ' + item.parteBaja : '') + (item.corte ? ', Corte: ' + item.corte : '') + ') x' + item.qty + ' — $' + (item.price * item.qty).toLocaleString('es-AR') + '\n';
     });
     const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
     let discount = 0;
@@ -639,13 +642,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  function addToCart(name, price, talle, color, qty = 1, openAfter = true, espalda = '', pecho = '', manga = '', parteBaja = '', corte = '', category = '') {
-    const key = `${category}-${name}-${talle}-${color}-${espalda}-${pecho}-${manga}-${parteBaja}-${corte}`;
-    const existing = cart.find(item => `${(item.category||'')}-${item.name}-${item.talle}-${item.color}-${(item.espalda||'')}-${(item.pecho||'')}-${(item.manga||'')}-${(item.parteBaja||'')}-${(item.corte||'')}` === key);
+  function addToCart(name, price, talle, color, qty = 1, openAfter = true, espalda = '', pecho = '', manga = '', parteBaja = '', corte = '', category = '', marca = '') {
+    const key = `${category}-${name}-${talle}-${color}-${marca}-${espalda}-${pecho}-${manga}-${parteBaja}-${corte}`;
+    const existing = cart.find(item => `${(item.category||'')}-${item.name}-${item.talle}-${item.color}-${(item.marca||'')}-${(item.espalda||'')}-${(item.pecho||'')}-${(item.manga||'')}-${(item.parteBaja||'')}-${(item.corte||'')}` === key);
     if (existing) {
       existing.qty += qty;
     } else {
-      cart.push({ name, price, talle, color, qty: qty, espalda, pecho, manga, parteBaja, corte, category });
+      cart.push({ name, price, talle, color, qty: qty, espalda, pecho, manga, parteBaja, corte, category, marca });
     }
     updateCartUI();
     if (openAfter) {
@@ -836,6 +839,10 @@ document.addEventListener('DOMContentLoaded', () => {
   'gorra-ny-cerezos': { brand: 'New York', name: 'Ney York cerezos 7 1/8 56.8cm', price: 40000, watermark: 'NY', category: 'gorras', noColors: true, sizes: ['Único'], outOfStock: ['Único'], images: ['img/ny-cerezos-gorra-1.png','img/ny-cerezos-gorra-2.png'] },
   'gorra-supreme-skel-negra': { brand: 'Supreme', name: 'Supreme Skeleton negra 7 1/2 59.6cm', price: 40000, watermark: 'SUP', category: 'gorras', noColors: true, sizes: ['Único'], images: ['img/sup-skel-neg-gorra-1.png','img/sup-skel-neg-gorra-2.png'] },
   'gorra-supreme-skel-camo': { brand: 'Supreme', name: 'Supreme Skeleton camuflada 7 1/2 59.6cm', price: 40000, watermark: 'SUP', category: 'gorras', noColors: true, sizes: ['Único'], images: ['img/sup-skel-camo-gorra-1.png','img/sup-skel-camo-gorra-2.png'] },
+  // Medias
+  'medias-nike-g5': { brand: 'Nike', name: 'Medias Nike g5', price: 20000, watermark: 'NK', category: 'medias', noColors: true, sizes: ['Único'], images: ['img/med-nik-g5-1.png'] },
+  'medias-adidas-g5': { brand: 'Adidas', name: 'Medias Adidas g5', price: 20000, watermark: 'ADI', category: 'medias', noColors: true, sizes: ['Único'], images: ['img/med-adi-g5-1.png'] },
+  'medias-original': { brand: 'Medias', name: 'Medias calidad original', price: 20000, watermark: 'MED', category: 'medias', noColors: true, sizes: ['Único'], hasMarca: true, marcas: ['Nike', 'Adidas'], images: ['img/med-orig-1.png'] },
     'short-doble-negro': { brand: 'Shorts', name: 'Short doble cintura negro', price: 25000, watermark: 'SHT', category: 'shorts', noCorte: true, noColors: true, fixedColor: 'Negro', images: ['img/short-dob-neg-1.png','img/short-dob-neg-2.png'] },
     'short-doble-gris': { brand: 'Shorts', name: 'Short doble cintura gris', price: 25000, watermark: 'SHT', category: 'shorts', noCorte: true, noColors: true, fixedColor: 'Gris', images: ['img/short-dob-gris-1.png','img/short-dob-gris-2.png'] },
     'short-doble-blanco': { brand: 'Shorts', name: 'Short doble cintura blanca', price: 25000, watermark: 'SHT', category: 'shorts', noCorte: true, noColors: true, fixedColor: 'Blanco', images: ['img/short-dob-blan-1.png'] },
@@ -1354,6 +1361,31 @@ document.addEventListener('DOMContentLoaded', () => {
         if (disenoContainer) disenoContainer.innerHTML = '';
       }
 
+      const marcaSelector = document.getElementById('marcaSelector');
+      const marcaContainer = document.querySelector('.marca-selector');
+      if (data.hasMarca && marcaSelector && marcaContainer) {
+        marcaSelector.style.display = 'block';
+        marcaContainer.innerHTML = '';
+        const marcas = data.marcas || ['Nike', 'Adidas'];
+        marcas.forEach((m, i) => {
+          const mbtn = document.createElement('button');
+          mbtn.type = 'button';
+          mbtn.className = 'diseno-btn' + (i === 0 ? ' active' : '');
+          mbtn.dataset.marca = typeof m === 'string' ? m : m.name;
+          mbtn.textContent = typeof m === 'string' ? m : m.name;
+          marcaContainer.appendChild(mbtn);
+        });
+        marcaContainer.querySelectorAll('.diseno-btn').forEach(mbtn => {
+          mbtn.addEventListener('click', () => {
+            marcaContainer.querySelectorAll('.diseno-btn').forEach(b => b.classList.remove('active'));
+            mbtn.classList.add('active');
+          });
+        });
+      } else if (marcaSelector) {
+        marcaSelector.style.display = 'none';
+        if (marcaContainer) marcaContainer.innerHTML = '';
+      }
+
       const espaldaSelector = document.getElementById('espaldaSelector');
       const espaldaContainer = document.querySelector('.espalda-selector');
       if (data.hasEspalda && espaldaSelector && espaldaContainer) {
@@ -1610,7 +1642,8 @@ document.addEventListener('DOMContentLoaded', () => {
     camperas: ['2', '3', '4'],
     shorts: ['1', '2', '3', '4', '5'],
     basicos: ['S', 'M', 'L', 'XL'],
-    gorras: ['Único']
+    gorras: ['Único'],
+    medias: ['Único']
   };
 
   document.querySelectorAll('.product-card').forEach(card => {
@@ -1686,12 +1719,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const activeDisenoColor = document.querySelector('.diseno-color-selector .diseno-btn.active');
       const activeParteBaja = document.querySelector('.parte-baja-selector .diseno-btn.active');
       const activeCorte = document.querySelector('.corte-selector .diseno-btn.active');
+      const activeMarca = document.querySelector('.marca-selector .diseno-btn.active');
       if (!activeSize) {
         showToast('Sin stock en ese color y corte');
         return;
       }
       const talle = activeSize.dataset.size;
-      let color = activeColor ? activeColor.dataset.color : (currentModalProduct.fixedColor || 'Negro');
+      let color = activeColor ? activeColor.dataset.color : (currentModalProduct.fixedColor || (currentModalProduct.noColors ? '' : 'Negro'));
+      const marca = activeMarca ? activeMarca.dataset.marca : '';
       if (activeDiseno) {
         color = color + ' / ' + activeDiseno.dataset.diseno;
       }
@@ -1724,7 +1759,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (activeDisenoColor && disenoColorSelectorEl && disenoColorSelectorEl.style.display !== 'none') {
         color = color + ' / Diseño ' + activeDisenoColor.dataset.disenoColor;
       }
-      addToCart(currentModalProduct.name, price, talle, color, modalQty, false, espalda, pecho, manga, parteBaja, corte, currentModalProduct.category);
+      addToCart(currentModalProduct.name, price, talle, color, modalQty, false, espalda, pecho, manga, parteBaja, corte, currentModalProduct.category, marca);
       modalQty = 1;
       if (modalQtyValue) modalQtyValue.textContent = '1';
     }

@@ -137,6 +137,7 @@
         <button class="filter-btn" data-filter="shorts">Shorts</button>
         <button class="filter-btn filter-btn--basicos" data-filter="basicos">Básicos</button>
         <button class="filter-btn" data-filter="gorras">Gorras</button>
+        <button class="filter-btn" data-filter="medias">Medias</button>
       </div>
 
       <!-- SUBCATEGORY FILTER -->
@@ -2541,6 +2542,46 @@
           </div>
         </div>
 
+        <div class="product-card reveal product-card--fill" data-brand="medias" data-subcategory="nike" data-delay="0">
+          <div class="product-card__image">
+            <img src="img/med-nik-g5-1.png" alt="Medias Nike g5">
+          </div>
+          <div class="product-card__info">
+            <span class="product-card__brand">Nike</span>
+            <h3 class="product-card__name">Medias Nike g5</h3>
+            <div class="product-card__pricing">
+              <span class="product-card__price">$20.000</span>
+            </div>
+            <button class="btn btn--primary btn--sm btn--full product-card__quick-view" data-product="medias-nike-g5">Ver más</button>
+          </div>
+        </div>
+        <div class="product-card reveal product-card--fill" data-brand="medias" data-subcategory="adidas" data-delay="100">
+          <div class="product-card__image">
+            <img src="img/med-adi-g5-1.png" alt="Medias Adidas g5">
+          </div>
+          <div class="product-card__info">
+            <span class="product-card__brand">Adidas</span>
+            <h3 class="product-card__name">Medias Adidas g5</h3>
+            <div class="product-card__pricing">
+              <span class="product-card__price">$20.000</span>
+            </div>
+            <button class="btn btn--primary btn--sm btn--full product-card__quick-view" data-product="medias-adidas-g5">Ver más</button>
+          </div>
+        </div>
+        <div class="product-card reveal product-card--fill" data-brand="medias" data-subcategory="original" data-delay="200">
+          <div class="product-card__image">
+            <img src="img/med-orig-1.png" alt="Medias calidad original">
+          </div>
+          <div class="product-card__info">
+            <span class="product-card__brand">Medias</span>
+            <h3 class="product-card__name">Medias calidad original</h3>
+            <div class="product-card__pricing">
+              <span class="product-card__price">$20.000</span>
+            </div>
+            <button class="btn btn--primary btn--sm btn--full product-card__quick-view" data-product="medias-original">Ver más</button>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -3241,6 +3282,10 @@
             <label>Diseño</label>
             <div class="diseno-selector"></div>
           </div>
+          <div class="product-modal__selector" id="marcaSelector" style="display:none;">
+            <label>Marca</label>
+            <div class="marca-selector"></div>
+          </div>
           <div class="product-modal__selector" id="espaldaSelector" style="display:none;">
             <label>Espalda</label>
             <div class="espalda-selector"></div>
@@ -3283,6 +3328,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=29"></script>
+  <script src="app.js?v=30"></script>
 </body>
 </html>

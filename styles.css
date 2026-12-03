@@ -2435,6 +2435,7 @@ ul, ol {
 .espalda-selector,
 .pecho-selector,
 .mangas-selector,
+.marca-selector,
 .corte-selector {
   display: flex;
   flex-wrap: wrap;
