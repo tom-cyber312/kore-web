@@ -860,9 +860,9 @@ document.addEventListener('DOMContentLoaded', () => {
   'gorra-supreme-skel-negra': { brand: 'Supreme', name: 'Supreme Skeleton negra 7 1/2 59.6cm', price: 40000, watermark: 'SUP', category: 'gorras', noColors: true, sizes: ['Único'], images: ['img/sup-skel-neg-gorra-1.png','img/sup-skel-neg-gorra-2.png'] },
   'gorra-supreme-skel-camo': { brand: 'Supreme', name: 'Supreme Skeleton camuflada 7 1/2 59.6cm', price: 40000, watermark: 'SUP', category: 'gorras', noColors: true, sizes: ['Único'], images: ['img/sup-skel-camo-gorra-1.png','img/sup-skel-camo-gorra-2.png'] },
   // Medias
-  'medias-nike-g5': { brand: 'Nike', name: 'Medias Nike g5', price: 18000, watermark: 'NK', category: 'medias', noColors: true, noSize: true, sizes: ['Único'], outOfStock: ['Único'], images: ['img/med-nik-g5-1.png'] },
+  'medias-nike-g5': { brand: 'Nike', name: 'Medias Nike g5', price: 18000, watermark: 'NK', category: 'medias', noColors: true, noSize: true, sizes: ['Único'], images: ['img/med-nik-g5-1.png'] },
   'medias-adidas-g5': { brand: 'Adidas', name: 'Medias Adidas g5', price: 18000, watermark: 'ADI', category: 'medias', noColors: true, noSize: true, sizes: ['Único'], images: ['img/med-adi-g5-1.png'] },
-  'medias-original': { brand: 'Medias', name: 'Medias calidad original', price: 18000, watermark: 'MED', category: 'medias', noSize: true, sizes: ['Único'], hasMarca: true, marcas: ['Nike', 'Adidas'], colors: [{ name: 'Negro', bg: '#1a1a1a', border: '1px solid #555' }, { name: 'Blanco', bg: '#ffffff', border: '1px solid #333' }], images: ['img/med-orig-1.png'] },
+  'medias-original': { brand: 'Medias', name: 'Medias calidad original', price: 18000, watermark: 'MED', category: 'medias', noSize: true, sizes: ['Único'], hasMarca: true, marcas: ['Nike', 'Adidas'], marcasOutOfStock: ['Nike'], colors: [{ name: 'Negro', bg: '#1a1a1a', border: '1px solid #555' }, { name: 'Blanco', bg: '#ffffff', border: '1px solid #333' }], images: ['img/med-orig-1.png'] },
     'short-doble-negro': { brand: 'Shorts', name: 'Short doble cintura negro', price: 25000, watermark: 'SHT', category: 'shorts', noCorte: true, noColors: true, fixedColor: 'Negro', images: ['img/short-dob-neg-1.png','img/short-dob-neg-2.png'] },
     'short-doble-gris': { brand: 'Shorts', name: 'Short doble cintura gris', price: 25000, watermark: 'SHT', category: 'shorts', noCorte: true, noColors: true, fixedColor: 'Gris', images: ['img/short-dob-gris-1.png','img/short-dob-gris-2.png'] },
     'short-doble-blanco': { brand: 'Shorts', name: 'Short doble cintura blanca', price: 25000, watermark: 'SHT', category: 'shorts', noCorte: true, noColors: true, fixedColor: 'Blanco', images: ['img/short-dob-blan-1.png'] },
@@ -1387,16 +1387,26 @@ document.addEventListener('DOMContentLoaded', () => {
         marcaSelector.style.display = 'block';
         marcaContainer.innerHTML = '';
         const marcas = data.marcas || ['Nike', 'Adidas'];
-        marcas.forEach((m, i) => {
+        const marcasOutOfStock = data.marcasOutOfStock || [];
+        let marcaActiveSet = false;
+        marcas.forEach((m) => {
+          const marcaName = typeof m === 'string' ? m : m.name;
+          const isOutOfStock = marcasOutOfStock.indexOf(marcaName) !== -1;
           const mbtn = document.createElement('button');
           mbtn.type = 'button';
-          mbtn.className = 'diseno-btn' + (i === 0 ? ' active' : '');
-          mbtn.dataset.marca = typeof m === 'string' ? m : m.name;
-          mbtn.textContent = typeof m === 'string' ? m : m.name;
+          mbtn.className = 'diseno-btn'
+            + (!isOutOfStock && !marcaActiveSet ? ' active' : '')
+            + (isOutOfStock ? ' diseno-btn--disabled' : '');
+          mbtn.dataset.marca = marcaName;
+          mbtn.textContent = marcaName + (isOutOfStock ? ' (sin stock)' : '');
+          mbtn.disabled = isOutOfStock;
+          if (isOutOfStock) mbtn.title = marcaName + ' sin stock';
+          if (!isOutOfStock) marcaActiveSet = true;
           marcaContainer.appendChild(mbtn);
         });
         marcaContainer.querySelectorAll('.diseno-btn').forEach(mbtn => {
           mbtn.addEventListener('click', () => {
+            if (mbtn.classList.contains('diseno-btn--disabled')) return;
             marcaContainer.querySelectorAll('.diseno-btn').forEach(b => b.classList.remove('active'));
             mbtn.classList.add('active');
           });
