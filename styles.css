@@ -1232,6 +1232,32 @@ ul, ol {
   color: var(--white);
 }
 
+.product-card__pricing--sale {
+  flex-direction: row;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.product-card__price--old {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--white-dim);
+  text-decoration: line-through;
+}
+
+.product-card__discount-badge {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  background: var(--red);
+  color: var(--black);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+}
+
 .product-card__installments {
   font-size: 0.68rem;
   font-weight: 600;
@@ -2351,6 +2377,13 @@ ul, ol {
   display: flex;
   flex-direction: column;
   gap: 2px;
+}
+
+.product-modal__pricing--sale {
+  flex-direction: row;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .product-modal__selector label {

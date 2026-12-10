@@ -848,7 +848,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalBrand = document.getElementById('modalBrand');
   const modalName = document.getElementById('modalName');
   const modalPrice = document.getElementById('modalPrice');
+  const modalOldPrice = document.getElementById('modalOldPrice');
+  const modalDiscountBadge = document.getElementById('modalDiscountBadge');
+  const modalPricing = document.getElementById('modalPricing');
   const addToCartModalBtn = document.querySelector('.add-to-cart-modal-btn');
+
+  const categoryDiscounts = {
+    pantalones: 20,
+    camperas: 20
+  };
+
+  function getDiscountPercent(category) {
+    return categoryDiscounts[category] || 0;
+  }
+
+  function getDiscountedPrice(price, category) {
+    const percent = getDiscountPercent(category);
+    return percent ? Math.round(price * (100 - percent) / 100) : price;
+  }
 
   const productData = {
     'basicos-shorts': { brand: 'Basicos', name: 'Shorts', price: 15000, price3_4: 22500, watermark: 'BSC', category: 'basicos', hasCorte: true, sizes: ['S', 'M', 'L', 'XL', 'XXL'], images: ['img/shorts-basic-1.png','img/shorts-basic-2.png'], colors: [{ name: 'Negro', bg: '#1a1a1a', border: '1px solid #555' }, { name: 'Gris', bg: '#888', border: 'none' }, { name: 'Rojo', bg: '#e53935', border: 'none' }, { name: 'Rosado', bg: '#f8bbd0', border: 'none' }] },
@@ -1229,7 +1246,27 @@ document.addEventListener('DOMContentLoaded', () => {
     if (activeManga) price += parseInt(activeManga.dataset.add || 0);
     if (activeParteBaja) price += parseInt(activeParteBaja.dataset.add || 0);
     if (activeCorte) price += parseInt(activeCorte.dataset.add || 0);
-    modalPrice.textContent = '$' + price.toLocaleString('es-AR');
+
+    const percent = getDiscountPercent(data.category);
+    if (percent) {
+      const extras = price - data.price;
+      const salePrice = getDiscountedPrice(data.price, data.category) + extras;
+      if (modalOldPrice) {
+        modalOldPrice.textContent = '$' + price.toLocaleString('es-AR');
+        modalOldPrice.style.display = '';
+      }
+      if (modalDiscountBadge) {
+        modalDiscountBadge.textContent = '-' + percent + '%';
+        modalDiscountBadge.style.display = '';
+      }
+      if (modalPricing) modalPricing.classList.add('product-modal__pricing--sale');
+      modalPrice.textContent = '$' + salePrice.toLocaleString('es-AR');
+    } else {
+      if (modalOldPrice) modalOldPrice.style.display = 'none';
+      if (modalDiscountBadge) modalDiscountBadge.style.display = 'none';
+      if (modalPricing) modalPricing.classList.remove('product-modal__pricing--sale');
+      modalPrice.textContent = '$' + price.toLocaleString('es-AR');
+    }
   }
 
   document.querySelectorAll('.product-card__quick-view').forEach(btn => {
@@ -1244,7 +1281,7 @@ document.addEventListener('DOMContentLoaded', () => {
       modalBrandWatermark.textContent = data.watermark;
       modalBrand.textContent = data.brand;
       modalName.textContent = data.name;
-      modalPrice.textContent = '$' + data.price.toLocaleString('es-AR');
+      modalPrice.textContent = '$' + getDiscountedPrice(data.price, data.category).toLocaleString('es-AR');
 
       const modalImg = document.getElementById('modalCarouselImg');
       const modalDotsEl = document.getElementById('modalDots');
@@ -1692,6 +1729,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  document.querySelectorAll('.product-card__quick-view').forEach(btn => {
+    const data = productData[btn.dataset.product];
+    const percent = data ? getDiscountPercent(data.category) : 0;
+    if (!percent) return;
+    const info = btn.closest('.product-card__info');
+    const pricing = info ? info.querySelector('.product-card__pricing') : null;
+    if (!pricing) return;
+    const salePrice = getDiscountedPrice(data.price, data.category);
+    pricing.classList.add('product-card__pricing--sale');
+    pricing.innerHTML = '<span class="product-card__price product-card__price--old">$' + data.price.toLocaleString('es-AR') + '</span>'
+      + '<span class="product-card__price">$' + salePrice.toLocaleString('es-AR') + '</span>'
+      + '<span class="product-card__discount-badge">-' + percent + '%</span>';
+  });
+
   const sizeSelector = document.querySelector('.size-selector');
 
   function getUnavailableSizes(product, colorName, corteName) {
@@ -1795,6 +1846,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (activeDisenoColor && disenoColorSelectorEl && disenoColorSelectorEl.style.display !== 'none') {
         color = color + ' / Diseño ' + activeDisenoColor.dataset.disenoColor;
       }
+      price = getDiscountedPrice(currentModalProduct.price, currentModalProduct.category) + (price - currentModalProduct.price);
       addToCart(currentModalProduct.name, price, talle, color, modalQty, false, espalda, pecho, manga, parteBaja, corte, currentModalProduct.category, marca);
       modalQty = 1;
       if (modalQtyValue) modalQtyValue.textContent = '1';
