@@ -1382,7 +1382,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (cbtn.classList.contains('color-btn--disabled')) return;
             colorSelectorContainer.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
             cbtn.classList.add('active');
-            renderSizeButtons(data.category, data);
+            renderSizeButtons(data.category, data, true);
           });
         });
       }
@@ -1647,7 +1647,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const notice = document.getElementById('corteNotice');
             if (notice) notice.classList.remove('visible');
             applyCorteColorAvailability(data, cbtn.dataset.corte);
-            renderSizeButtons(data.category, data);
+            renderSizeButtons(data.category, data, true);
             updateModalPrice();
           });
         });
@@ -1761,7 +1761,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return unavailable;
   }
 
-  function renderSizeButtons(category, product) {
+  function renderSizeButtons(category, product, preserveSelection = false) {
     const sizes = (product && Array.isArray(product.sizes) && product.sizes.length)
       ? product.sizes
       : (sizeSets[category] || sizeSets.remeras);
@@ -1770,6 +1770,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const colorName = activeColorBtn ? activeColorBtn.dataset.color : (product && product.fixedColor);
     const corteName = activeCorteBtn ? activeCorteBtn.dataset.corte : null;
     const unavailable = getUnavailableSizes(product, colorName, corteName);
+    const previousActiveBtn = preserveSelection ? sizeSelector.querySelector('.size-btn.active') : null;
+    const previousSize = previousActiveBtn ? previousActiveBtn.dataset.size : null;
     let activeSet = false;
     sizeSelector.innerHTML = '';
     sizes.forEach((s, i) => {
@@ -1781,7 +1783,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.className = 'size-btn size-btn--out-of-stock';
         btn.dataset.outOfStock = 'true';
         btn.disabled = true;
-      } else if (!activeSet) {
+      } else if (!activeSet && (!preserveSelection || s === previousSize)) {
         btn.className = 'size-btn active';
         activeSet = true;
       }
