@@ -880,9 +880,9 @@ document.addEventListener('DOMContentLoaded', () => {
   'medias-nike-g5': { brand: 'Nike', name: 'Medias Nike g5', price: 18000, watermark: 'NK', category: 'medias', noColors: true, noSize: true, sizes: ['Único'], images: ['img/med-nik-g5-1.png'] },
   'medias-adidas-g5': { brand: 'Adidas', name: 'Medias Adidas g5', price: 18000, watermark: 'ADI', category: 'medias', noColors: true, noSize: true, sizes: ['Único'], images: ['img/med-adi-g5-1.png'] },
   'medias-original': { brand: 'Medias', name: 'Medias calidad original', price: 18000, watermark: 'MED', category: 'medias', noSize: true, sizes: ['Único'], hasMarca: true, marcas: ['Nike', 'Adidas'], marcasOutOfStock: ['Nike'], colors: [{ name: 'Negro', bg: '#1a1a1a', border: '1px solid #555' }, { name: 'Blanco', bg: '#ffffff', border: '1px solid #333' }], images: ['img/med-orig-1.png'] },
-    'short-doble-negro': { brand: 'Shorts', name: 'Short doble cintura negro', price: 25000, watermark: 'SHT', category: 'shorts', noCorte: true, noColors: true, fixedColor: 'Negro', images: ['img/short-dob-neg-1.png','img/short-dob-neg-2.png'] },
-    'short-doble-gris': { brand: 'Shorts', name: 'Short doble cintura gris', price: 25000, watermark: 'SHT', category: 'shorts', noCorte: true, noColors: true, fixedColor: 'Gris', images: ['img/short-dob-gris-1.png','img/short-dob-gris-2.png'] },
-    'short-doble-blanco': { brand: 'Shorts', name: 'Short doble cintura blanca', price: 25000, watermark: 'SHT', category: 'shorts', noCorte: true, noColors: true, fixedColor: 'Blanco', images: ['img/short-dob-blan-1.png'] },
+    'short-doble-negro': { brand: 'Shorts', name: 'Short doble cintura negro', price: 25000, watermark: 'SHT', category: 'shorts', noCorte: true, noColors: true, fixedColor: 'Negro', outOfStock: ['1'], images: ['img/short-dob-neg-1.png','img/short-dob-neg-2.png'] },
+    'short-doble-gris': { brand: 'Shorts', name: 'Short doble cintura gris', price: 25000, watermark: 'SHT', category: 'shorts', noCorte: true, noColors: true, fixedColor: 'Gris', outOfStock: ['1'], images: ['img/short-dob-gris-1.png','img/short-dob-gris-2.png'] },
+    'short-doble-blanco': { brand: 'Shorts', name: 'Short doble cintura blanca', price: 25000, watermark: 'SHT', category: 'shorts', noCorte: true, noColors: true, fixedColor: 'Blanco', outOfStock: ['1'], images: ['img/short-dob-blan-1.png'] },
     'mm-paris-shorts': { brand: 'Maison Margiela', name: 'Maison Margiela Paris', price: 18500, watermark: 'MM', category: 'shorts', images: ['img/mm-paris-1.png','img/mm-paris-2.png','img/mm-paris-3.png'] },
     'cdg-grande-shorts': { brand: 'Comme des Garcons', name: 'Comme des Garcon grande', price: 18500, watermark: 'CDG', category: 'shorts', images: ['img/cdg-grande-1.png','img/cdg-grande-2.png','img/cdg-grande-3.png'] },
     'play-cdg-shorts': { brand: 'Comme des Garcons', name: 'Play Comme des Garcons', price: 19000, watermark: 'CDG', category: 'shorts', images: ['img/play-cdg-1.png','img/play-cdg-2.png','img/play-cdg-3.png','img/play-cdg-4.png'] },
@@ -1101,7 +1101,15 @@ document.addEventListener('DOMContentLoaded', () => {
       'Rojo': ['2', '3']
     },
     shorts: {
-      '3/4': {}
+      'Normal': {
+        'Negro': ['1'],
+        'Gris': ['1']
+      },
+      '3/4': {
+        'Negro': ['1'],
+        'Rosado': ['1'],
+        'Rojo': ['1']
+      }
     }
   };
 
