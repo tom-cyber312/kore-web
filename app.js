@@ -343,7 +343,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const transferSummaryEl = document.getElementById('transferSummary');
   let currentPaymentMethod = '';
 
-  const SHIPPING_DOMICILIO = 9500;
+  const SHIPPING_DOMICILIO = 10500;
 
   function getShippingCost() {
     if (shippingData.metodoValue === 'domicilio') return SHIPPING_DOMICILIO;
@@ -354,7 +354,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function getShippingLabel() {
-    if (shippingData.metodoValue === 'domicilio') return '$9.500 (aprox)';
+    if (shippingData.metodoValue === 'domicilio') return '$10.500 (aprox)';
     const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
     if (totalQty <= 3) return '$7.500 (aprox)';
     if (totalQty <= 6) return '$11.000 (aprox)';
