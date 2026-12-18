@@ -323,6 +323,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const shippingMethod = document.getElementById('shippingMethod');
   const shippingCompany = document.getElementById('shippingCompany');
   const empresaField = document.getElementById('empresaField');
+  const dniField = document.getElementById('dniField');
+  const clientDni = document.getElementById('clientDni');
   const direccionField = document.getElementById('direccionField');
   const provinceField = document.getElementById('provinceField');
   const zipField = document.getElementById('zipField');
@@ -565,6 +567,7 @@ document.addEventListener('DOMContentLoaded', () => {
     msg += '\nLocalidad: ' + shippingData.localidad;
     if (shippingData.metodo !== 'Retiro en persona') {
       msg += '\nEmpresa: ' + shippingData.empresa;
+      if (shippingData.dni) msg += '\nDNI: ' + shippingData.dni;
       msg += '\nDirección: ' + shippingData.direccion;
       msg += '\nProvincia: ' + shippingData.provincia;
       msg += '\nCódigo Postal: ' + shippingData.cp;
@@ -588,6 +591,21 @@ document.addEventListener('DOMContentLoaded', () => {
     checkoutForm.style.display = 'block';
   });
 
+  function updateDniField() {
+    const isRetiro = shippingMethod.value === 'retiro';
+    const isViaCargo = shippingCompany.value === 'viacargo';
+    const showDni = !isRetiro && isViaCargo;
+    if (dniField && clientDni) {
+      dniField.style.display = showDni ? 'block' : 'none';
+      if (showDni) {
+        clientDni.setAttribute('required', 'true');
+      } else {
+        clientDni.removeAttribute('required');
+        clientDni.value = '';
+      }
+    }
+  }
+
   shippingMethod.addEventListener('change', () => {
     const isRetiro = shippingMethod.value === 'retiro';
     const extraFields = [
@@ -607,7 +625,11 @@ document.addEventListener('DOMContentLoaded', () => {
         input.setAttribute('required', 'true');
       }
     });
+    if (isRetiro && shippingCompany) shippingCompany.value = '';
+    updateDniField();
   });
+
+  shippingCompany.addEventListener('change', updateDniField);
 
   shippingForm.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -616,6 +638,7 @@ document.addEventListener('DOMContentLoaded', () => {
       metodoValue: shippingMethod.value,
       empresa: shippingCompany.value ? shippingCompany.options[shippingCompany.selectedIndex].text : '',
       nombre: document.getElementById('clientName').value,
+      dni: clientDni ? clientDni.value.trim() : '',
       direccion: document.getElementById('clientAddress').value,
       localidad: document.getElementById('clientCity').value,
       provincia: document.getElementById('clientProvince').value,
