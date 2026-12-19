@@ -880,8 +880,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const addToCartModalBtn = document.querySelector('.add-to-cart-modal-btn');
 
   const categoryDiscounts = {
-    pantalones: 20,
-    camperas: 20
+    pantalones: 15,
+    camperas: 15
   };
 
   function getDiscountPercent(category) {
