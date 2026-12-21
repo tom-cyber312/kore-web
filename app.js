@@ -155,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // PRODUCT FILTERS
   // ========================================
   const filterBtns = document.querySelectorAll('.filter-btn');
-  const productCards = document.querySelectorAll('.product-card');
+  const productCards = document.querySelectorAll('#productsGrid .product-card');
   const subfiltersContainer = document.getElementById('subfilters');
   let currentFilter = 'remeras';
   let currentSubfilter = null;
