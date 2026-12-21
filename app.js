@@ -1773,6 +1773,10 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.product-card').forEach(card => {
     const btn = card.querySelector('.product-card__quick-view');
     if (!btn) return;
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('.product-card__quick-view')) return;
+      btn.click();
+    });
     const data = productData[btn.dataset.product];
     if (data && isProductFullyOutOfStock(data)) {
       card.classList.add('product-card--sold-out');
@@ -1945,6 +1949,7 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         if (targetId === '#drops') {
           target.classList.add('visible');
+          target.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
           document.body.style.overflow = 'hidden';
           return;
         }
