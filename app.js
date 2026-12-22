@@ -1145,13 +1145,16 @@ document.addEventListener('DOMContentLoaded', () => {
     { name: 'Oversize', add: 3000 }
   ];
 
-  // Talles sin stock segun el color elegido (y el corte, en shorts).
+  // Talles sin stock segun el color elegido (y el corte, en shorts/remeras).
   const STOCK_RULES = {
     remeras: {
       'Negro': [],
       'Blanco': [],
       'Azul': ['L', 'XL'],
-      'Rojo': []
+      'Rojo': [],
+      'Regular': {
+        'Negro': ['L', 'M']
+      }
     },
     camperas: {
       'Gris': ['2', '4'],
@@ -1161,12 +1164,13 @@ document.addEventListener('DOMContentLoaded', () => {
     shorts: {
       'Normal': {
         'Negro': ['1'],
-        'Gris': ['1']
+        'Gris': ['1'],
+        'Rojo': ['1', '2', '3']
       },
       '3/4': {
         'Negro': ['1'],
         'Rosado': ['1'],
-        'Rojo': ['1']
+        'Rojo': ['1', '2', '3']
       }
     }
   };
@@ -1818,19 +1822,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const sizeSelector = document.querySelector('.size-selector');
 
   function getUnavailableSizes(product, colorName, corteName) {
-    const unavailable = (product && product.outOfStock) || [];
-    const rules = STOCK_RULES[product && product.category];
+    const unavailable = [...((product && product.outOfStock) || [])];
+    const rules = STOCK_RULES[product && product.category] || ((product && product.hasCorte) ? STOCK_RULES.shorts : null);
     if (!rules) return unavailable;
     const colorRule = colorName && rules[colorName];
-    if (Array.isArray(colorRule)) return [...new Set([...unavailable, ...colorRule])];
+    if (Array.isArray(colorRule)) unavailable.push(...colorRule);
     if (colorName && rules[corteName] && Array.isArray(rules[corteName][colorName])) {
-      return [...new Set([...unavailable, ...rules[corteName][colorName]])];
-    }
-    if (corteName && typeof rules[corteName] === 'object' && !Array.isArray(rules[corteName])) {
+      unavailable.push(...rules[corteName][colorName]);
+    } else if (corteName && typeof rules[corteName] === 'object' && !Array.isArray(rules[corteName])) {
       const rc = rules[corteName][colorName];
-      if (Array.isArray(rc)) return [...new Set([...unavailable, ...rc])];
+      if (Array.isArray(rc)) unavailable.push(...rc);
     }
-    return unavailable;
+    return [...new Set(unavailable)];
   }
 
   function renderSizeButtons(category, product, preserveSelection = false) {
