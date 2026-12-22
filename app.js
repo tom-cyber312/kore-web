@@ -12,31 +12,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const introVideo = document.getElementById('introVideo');
 
   // Prevent scroll during intro
-  const lockScroll = () => {
-    document.body.style.overflow = 'hidden';
-    document.documentElement.style.overflow = 'hidden';
-  };
-  const unlockScroll = () => {
-    document.body.style.overflow = '';
-    document.body.style.overflowX = 'hidden';
-    document.documentElement.style.overflow = '';
-    document.documentElement.style.overflowX = '';
-  };
-  if (intro && !intro.classList.contains('hidden')) {
-    lockScroll();
-  } else {
-    unlockScroll();
-  }
+  document.body.style.overflow = 'hidden';
 
   // Start the playing class to trigger animations
   requestAnimationFrame(() => {
-    if (intro) intro.classList.add('playing');
+    intro.classList.add('playing');
   });
 
-  if (introBtn) introBtn.addEventListener('click', () => {
-    if (!intro) return;
+  introBtn.addEventListener('click', () => {
     intro.classList.add('hidden');
-    unlockScroll();
+    document.body.style.overflow = 'auto';
+    document.body.style.overflowX = 'hidden';
     if (introVideo) {
       introVideo.pause();
     }
@@ -56,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   dropsClose.addEventListener('click', () => {
     dropsSection.classList.remove('visible');
-    unlockScroll();
+    document.body.style.overflow = '';
     closeProductModal();
   });
 
@@ -103,14 +89,14 @@ document.addEventListener('DOMContentLoaded', () => {
     hamburgerBtn.classList.add('active');
     mobileNav.querySelector('.mobile-nav__panel').classList.add('active');
     mobileNavOverlay.classList.add('active');
-    lockScroll();
+    document.body.style.overflow = 'hidden';
   }
 
   function closeMobileNav() {
     hamburgerBtn.classList.remove('active');
     mobileNav.querySelector('.mobile-nav__panel').classList.remove('active');
     mobileNavOverlay.classList.remove('active');
-    if (!dropsSection.classList.contains('visible') && !productModal.classList.contains('active') && !cartSidebar.classList.contains('active')) unlockScroll();
+    document.body.style.overflow = '';
   }
 
   hamburgerBtn.addEventListener('click', openMobileNav);
@@ -169,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // PRODUCT FILTERS
   // ========================================
   const filterBtns = document.querySelectorAll('.filter-btn');
-  const productCards = document.querySelectorAll('#productsGrid .product-card');
+  const productCards = document.querySelectorAll('.product-card');
   const subfiltersContainer = document.getElementById('subfilters');
   let currentFilter = 'remeras';
   let currentSubfilter = null;
@@ -397,7 +383,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openCart(resetSteps = true) {
     cartSidebar.classList.add('active');
-    lockScroll();
+    document.body.style.overflow = 'hidden';
     dropsSection.style.overflow = 'hidden';
     if (resetSteps) {
       checkoutForm.style.display = 'none';
@@ -411,9 +397,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function closeCart() {
     cartSidebar.classList.remove('active');
-    if (productModal.classList.contains('active')) { dropsSection.style.overflow = 'hidden'; }
-    else if (dropsSection.classList.contains('visible')) { document.body.style.overflow = ''; document.documentElement.style.overflow = ''; dropsSection.style.overflow = ''; }
-    else { unlockScroll(); dropsSection.style.overflow = ''; }
+    document.body.style.overflow = '';
+    dropsSection.style.overflow = '';
   }
 
   function updateCartUI() {
@@ -1748,7 +1733,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (modalQtyValue) modalQtyValue.textContent = '1';
 
       productModal.classList.add('active');
-      lockScroll();
+      document.body.style.overflow = 'hidden';
       dropsSection.style.overflow = 'hidden';
     });
   });
@@ -1771,9 +1756,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function closeProductModal() {
     productModal.classList.remove('active');
-    if (cartSidebar.classList.contains('active')) { /* keep locked */ }
-    else if (dropsSection.classList.contains('visible')) { document.body.style.overflow = ''; document.documentElement.style.overflow = ''; dropsSection.style.overflow = ''; }
-    else { unlockScroll(); dropsSection.style.overflow = ''; }
+    document.body.style.overflow = '';
+    dropsSection.style.overflow = '';
   }
 
   productModalOverlay.addEventListener('click', closeProductModal);
@@ -1793,10 +1777,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.product-card').forEach(card => {
     const btn = card.querySelector('.product-card__quick-view');
     if (!btn) return;
-    card.addEventListener('click', (e) => {
-      if (e.target.closest('.product-card__quick-view')) return;
-      btn.click();
-    });
     const data = productData[btn.dataset.product];
     if (data && isProductFullyOutOfStock(data)) {
       card.classList.add('product-card--sold-out');
@@ -1949,7 +1929,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       dropsSection.classList.remove('visible');
-      unlockScroll();
+      document.body.style.overflow = '';
       closeProductModal();
       closeCart();
       closeMobileNav();
@@ -1968,8 +1948,7 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         if (targetId === '#drops') {
           target.classList.add('visible');
-          target.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
-          lockScroll();
+          document.body.style.overflow = 'hidden';
           return;
         }
         const headerH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 0;
