@@ -44,12 +44,14 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+html, body {
+  overflow-x: clip;
+}
 body {
   font-family: var(--font-primary);
   background: var(--black);
   color: var(--white);
   line-height: 1.6;
-  overflow-x: hidden;
 }
 
 a {
@@ -2968,3 +2970,59 @@ ul, ol {
   .step__number { font-size:1.8rem; }
   .contact-card { position:static; padding:26px 20px; }
 }
+
+
+/* --- CONTACT CARD REDESIGN --- */
+.contact-card {
+  background: transparent;
+  border: none;
+  padding: 0;
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+}
+.contact-card__eyebrow {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--white-dim);
+  margin-bottom: 14px;
+}
+.contact-card h3 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  line-height: 0.95;
+}
+.contact-card__items { display:flex; flex-direction:column; gap:10px; }
+.contact-card__item {
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:18px 18px;
+  border: 1px solid rgba(245,241,236,0.1);
+  background: rgba(245,241,236,0.02);
+  transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .35s ease, background .35s ease, padding-left .35s ease;
+  text-decoration: none;
+}
+.contact-card__item:hover {
+  transform: translateX(6px);
+  border-color: rgba(240,166,191,0.35);
+  background: rgba(240,166,191,0.04);
+}
+.contact-card__icon {
+  width: 42px;
+  height: 42px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border: 1px solid rgba(245,241,236,0.12);
+  flex-shrink: 0;
+  color: var(--red);
+}
+.contact-card__item strong { display:block; font-size:0.68rem; letter-spacing:1.8px; text-transform:uppercase; margin-bottom:5px; color: var(--white); }
+.contact-card__item span { display:block; font-size:0.82rem; color:var(--white-muted); }
+.contact-card__arrow { margin-left:auto; color:var(--white-dim); font-size:1rem; transition: transform .3s ease, color .3s ease; }
+.contact-card__item:hover .contact-card__arrow { transform: translateX(4px); color: var(--red); }

@@ -12,17 +12,31 @@ document.addEventListener('DOMContentLoaded', () => {
   const introVideo = document.getElementById('introVideo');
 
   // Prevent scroll during intro
-  document.body.style.overflow = 'hidden';
+  const lockScroll = () => {
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+  };
+  const unlockScroll = () => {
+    document.body.style.overflow = '';
+    document.body.style.overflowX = 'hidden';
+    document.documentElement.style.overflow = '';
+    document.documentElement.style.overflowX = '';
+  };
+  if (intro && !intro.classList.contains('hidden')) {
+    lockScroll();
+  } else {
+    unlockScroll();
+  }
 
   // Start the playing class to trigger animations
   requestAnimationFrame(() => {
-    intro.classList.add('playing');
+    if (intro) intro.classList.add('playing');
   });
 
-  introBtn.addEventListener('click', () => {
+  if (introBtn) introBtn.addEventListener('click', () => {
+    if (!intro) return;
     intro.classList.add('hidden');
-    document.body.style.overflow = 'auto';
-    document.body.style.overflowX = 'hidden';
+    unlockScroll();
     if (introVideo) {
       introVideo.pause();
     }
@@ -42,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   dropsClose.addEventListener('click', () => {
     dropsSection.classList.remove('visible');
-    document.body.style.overflow = '';
+    unlockScroll();
     closeProductModal();
   });
 
@@ -89,14 +103,14 @@ document.addEventListener('DOMContentLoaded', () => {
     hamburgerBtn.classList.add('active');
     mobileNav.querySelector('.mobile-nav__panel').classList.add('active');
     mobileNavOverlay.classList.add('active');
-    document.body.style.overflow = 'hidden';
+    lockScroll();
   }
 
   function closeMobileNav() {
     hamburgerBtn.classList.remove('active');
     mobileNav.querySelector('.mobile-nav__panel').classList.remove('active');
     mobileNavOverlay.classList.remove('active');
-    document.body.style.overflow = '';
+    if (!dropsSection.classList.contains('visible') && !productModal.classList.contains('active') && !cartSidebar.classList.contains('active')) unlockScroll();
   }
 
   hamburgerBtn.addEventListener('click', openMobileNav);
@@ -383,7 +397,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openCart(resetSteps = true) {
     cartSidebar.classList.add('active');
-    document.body.style.overflow = 'hidden';
+    lockScroll();
     dropsSection.style.overflow = 'hidden';
     if (resetSteps) {
       checkoutForm.style.display = 'none';
@@ -397,8 +411,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function closeCart() {
     cartSidebar.classList.remove('active');
-    document.body.style.overflow = '';
-    dropsSection.style.overflow = '';
+    if (productModal.classList.contains('active')) { dropsSection.style.overflow = 'hidden'; }
+    else if (dropsSection.classList.contains('visible')) { document.body.style.overflow = ''; document.documentElement.style.overflow = ''; dropsSection.style.overflow = ''; }
+    else { unlockScroll(); dropsSection.style.overflow = ''; }
   }
 
   function updateCartUI() {
@@ -1729,7 +1744,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (modalQtyValue) modalQtyValue.textContent = '1';
 
       productModal.classList.add('active');
-      document.body.style.overflow = 'hidden';
+      lockScroll();
       dropsSection.style.overflow = 'hidden';
     });
   });
@@ -1752,8 +1767,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function closeProductModal() {
     productModal.classList.remove('active');
-    document.body.style.overflow = '';
-    dropsSection.style.overflow = '';
+    if (cartSidebar.classList.contains('active')) { /* keep locked */ }
+    else if (dropsSection.classList.contains('visible')) { document.body.style.overflow = ''; document.documentElement.style.overflow = ''; dropsSection.style.overflow = ''; }
+    else { unlockScroll(); dropsSection.style.overflow = ''; }
   }
 
   productModalOverlay.addEventListener('click', closeProductModal);
@@ -1930,7 +1946,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       dropsSection.classList.remove('visible');
-      document.body.style.overflow = '';
+      unlockScroll();
       closeProductModal();
       closeCart();
       closeMobileNav();
@@ -1950,7 +1966,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (targetId === '#drops') {
           target.classList.add('visible');
           target.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
-          document.body.style.overflow = 'hidden';
+          lockScroll();
           return;
         }
         const headerH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 0;
