@@ -1125,7 +1125,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Corte de remera.
   const CORTES_REMERA = [
-    { name: 'Regular', add: 0 },
+    { name: 'Regular', add: 1500 },
     { name: 'Boxy', add: 2500 },
     { name: 'Oversize', add: 3000 }
   ];
