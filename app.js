@@ -1128,7 +1128,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { name: 'Regular', add: 1500 },
     { name: 'Boxy', add: 2500 },
     { name: 'Oversize', add: 3000 },
-    { name: 'Musculosa', add: 1500 }
+    { name: 'Musculosa', add: 0 }
   ];
 
   // Talles sin stock segun el color elegido (y el corte, en shorts/remeras).
@@ -1298,10 +1298,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const activeManga = document.querySelector('.mangas-selector .diseno-btn.active');
     const activeParteBaja = document.querySelector('.parte-baja-selector .diseno-btn.active');
     const activeCorte = document.querySelector('.corte-selector .diseno-btn.active');
+    if (activeCorte && activeCorte.dataset.corte === 'Musculosa' && data.category === 'remeras') {
+      price = 18000;
+    }
     if (activeEspalda) price += parseInt(activeEspalda.dataset.add || 0);
     if (activeManga) price += parseInt(activeManga.dataset.add || 0);
     if (activeParteBaja) price += parseInt(activeParteBaja.dataset.add || 0);
-    if (activeCorte) price += parseInt(activeCorte.dataset.add || 0);
+    if (activeCorte && !(activeCorte.dataset.corte === 'Musculosa' && data.category === 'remeras')) {
+      price += parseInt(activeCorte.dataset.add || 0);
+    }
 
     const percent = getDiscountPercent(data.category);
     if (percent) {
@@ -1880,6 +1885,10 @@ document.addEventListener('DOMContentLoaded', () => {
       let manga = '';
       let parteBaja = '';
       let price = currentModalProduct.price;
+      const isMusculosa = !!(activeCorte && activeCorte.dataset.corte === 'Musculosa' && currentModalProduct.category === 'remeras');
+      if (isMusculosa) {
+        price = 18000;
+      }
       if (activeEspalda) {
         espalda = activeEspalda.dataset.espalda;
         price = price + parseInt(activeEspalda.dataset.add || 0);
@@ -1898,13 +1907,15 @@ document.addEventListener('DOMContentLoaded', () => {
       let corte = '';
       if (activeCorte) {
         corte = activeCorte.dataset.corte;
-        price = price + parseInt(activeCorte.dataset.add || 0);
+        if (!isMusculosa) price = price + parseInt(activeCorte.dataset.add || 0);
       }
       const disenoColorSelectorEl = document.getElementById('disenoColorSelector');
       if (activeDisenoColor && disenoColorSelectorEl && disenoColorSelectorEl.style.display !== 'none') {
         color = color + ' / Diseño ' + activeDisenoColor.dataset.disenoColor;
       }
-      price = getDiscountedPrice(currentModalProduct.price, currentModalProduct.category) + (price - currentModalProduct.price);
+      const baseForDiscount = isMusculosa ? 18000 : currentModalProduct.price;
+      const extras = price - baseForDiscount;
+      price = getDiscountedPrice(baseForDiscount, currentModalProduct.category) + extras;
       addToCart(currentModalProduct.name, price, talle, color, modalQty, false, espalda, pecho, manga, parteBaja, corte, currentModalProduct.category, marca);
       modalQty = 1;
       if (modalQtyValue) modalQtyValue.textContent = '1';
