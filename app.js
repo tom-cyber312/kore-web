@@ -1078,7 +1078,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Bermudas
     'bermuda-negra': { brand: 'Bermudas', name: 'Bermuda negra', price: 35000, watermark: 'BRM', category: 'bermudas', noColors: true, sizes: ['44', '46'], images: ['img/berm-neg-1.png','img/berm-neg-2.png'] },
     'bermuda-oxido': { brand: 'Bermudas', name: 'Bermuda oxido', price: 35000, watermark: 'BRM', category: 'bermudas', noColors: true, sizes: ['42', '44'], images: ['img/berm-oxi-1.png','img/berm-oxi-2.png'] },
-    'bermuda-blanca': { brand: 'Bermudas', name: 'Bermuda blanca', price: 35000, watermark: 'BRM', category: 'bermudas', noColors: true, sizes: ['44', '46'], images: ['img/berm-bla-1.png','img/berm-bla-2.png'] },
+    'bermuda-blanca': { brand: 'Bermudas', name: 'Bermuda blanca', price: 35000, watermark: 'BRM', category: 'bermudas', noColors: true, sizes: ['44', '46'], outOfStock: ['44'], images: ['img/berm-bla-1.png','img/berm-bla-2.png'] },
     'bermuda-spider': { brand: 'Bermudas', name: 'Bermuda spider', price: 30000, watermark: 'BRM', category: 'bermudas', noColors: true, sizes: ['46'], images: ['img/berm-spi-1.png','img/berm-spi-2.png'] },
     'bermuda-seven': { brand: 'Bermudas', name: 'Bermuda seven', price: 30000, watermark: 'BRM', category: 'bermudas', noColors: true, sizes: ['44'], images: ['img/berm-sev-1.png','img/berm-sev-2.png'] },
     'bermuda-evisu-original': { brand: 'Bermudas', name: 'Bermuda Evisu original', price: 60000, watermark: 'BRM', category: 'bermudas', noColors: true, sizes: ['36'], images: ['img/berm-evi-1.png','img/berm-evi-2.png'] },
@@ -1127,7 +1127,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const CORTES_REMERA = [
     { name: 'Regular', add: 1500 },
     { name: 'Boxy', add: 2500 },
-    { name: 'Oversize', add: 3000 }
+    { name: 'Oversize', add: 3000 },
+    { name: 'Musculosa', add: 1500 }
   ];
 
   // Talles sin stock segun el color elegido (y el corte, en shorts/remeras).
