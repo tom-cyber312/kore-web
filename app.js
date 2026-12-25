@@ -1141,7 +1141,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'Regular': {
         'Negro': ['L', 'M'],
         'Blanco': ['M', 'L'],
-        'Azul': ['L', 'XL'],
+        'Azul': ['M', 'L', 'XL'],
         'Rojo': ['S']
       }
     },
@@ -1152,12 +1152,13 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     shorts: {
       'Normal': {
-        'Negro': ['1'],
-        'Gris': ['1'],
+        'Negro': ['1', '3', '4'],
+        'Gris': ['1', '3', '4'],
         'Rojo': ['1', '2', '3']
       },
       '3/4': {
         'Negro': ['1'],
+        'Gris': ['1'],
         'Rosado': ['1'],
         'Rojo': ['1', '2', '3']
       }
