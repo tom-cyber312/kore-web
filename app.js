@@ -1136,10 +1136,13 @@ document.addEventListener('DOMContentLoaded', () => {
     remeras: {
       'Negro': [],
       'Blanco': [],
-      'Azul': ['L', 'XL'],
+      'Azul': [],
       'Rojo': [],
       'Regular': {
-        'Negro': ['L', 'M']
+        'Negro': ['L', 'M'],
+        'Blanco': ['M', 'L'],
+        'Azul': ['L', 'XL'],
+        'Rojo': ['S']
       }
     },
     camperas: {
