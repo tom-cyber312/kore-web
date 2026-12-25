@@ -1136,7 +1136,7 @@ document.addEventListener('DOMContentLoaded', () => {
     remeras: {
       'Negro': [],
       'Blanco': [],
-      'Azul': [],
+      'Azul': ['L', 'XL'],
       'Rojo': [],
       'Regular': {
         'Negro': ['L', 'M'],
