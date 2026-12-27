@@ -1077,12 +1077,12 @@ document.addEventListener('DOMContentLoaded', () => {
     'corteiz-trasparente-pant': { brand: 'Corteiz', name: 'Corteiz trasparente', price: 30500, watermark: 'CTZ', category: 'pantalones', images: ['img/ctz-tras-pant-1.png','img/ctz-tras-pant-2.png','img/ctz-tras-pant-3.png'] },
   // Bermudas
     'bermuda-negra': { brand: 'Bermudas', name: 'Bermuda negra', price: 35000, watermark: 'BRM', category: 'bermudas', noColors: true, sizes: ['44', '46'], images: ['img/berm-neg-1.png','img/berm-neg-2.png'] },
-    'bermuda-oxido': { brand: 'Bermudas', name: 'Bermuda oxido', price: 35000, watermark: 'BRM', category: 'bermudas', noColors: true, sizes: ['42', '44'], images: ['img/berm-oxi-1.png','img/berm-oxi-2.png'] },
+    'bermuda-oxido': { brand: 'Bermudas', name: 'Bermuda oxido', price: 35000, watermark: 'BRM', category: 'bermudas', noColors: true, sizes: ['42', '44'], outOfStock: ['42', '44'], images: ['img/berm-oxi-1.png','img/berm-oxi-2.png'] },
     'bermuda-blanca': { brand: 'Bermudas', name: 'Bermuda blanca', price: 35000, watermark: 'BRM', category: 'bermudas', noColors: true, sizes: ['44', '46'], outOfStock: ['44', '46'], images: ['img/berm-bla-1.png','img/berm-bla-2.png'] },
     'bermuda-spider': { brand: 'Bermudas', name: 'Bermuda spider', price: 30000, watermark: 'BRM', category: 'bermudas', noColors: true, sizes: ['46'], images: ['img/berm-spi-1.png','img/berm-spi-2.png'] },
     'bermuda-seven': { brand: 'Bermudas', name: 'Bermuda seven', price: 30000, watermark: 'BRM', category: 'bermudas', noColors: true, sizes: ['44'], images: ['img/berm-sev-1.png','img/berm-sev-2.png'] },
     'bermuda-evisu-original': { brand: 'Bermudas', name: 'Bermuda Evisu original', price: 60000, watermark: 'BRM', category: 'bermudas', noColors: true, sizes: ['36'], images: ['img/berm-evi-1.png','img/berm-evi-2.png'] },
-    'bermuda-gastada': { brand: 'Bermudas', name: 'Bermuda gastada', price: 35000, watermark: 'BRM', category: 'bermudas', noColors: true, sizes: ['42', '44', '46'], images: ['img/berm-gas-1.png','img/berm-gas-2.png'] },
+    'bermuda-gastada': { brand: 'Bermudas', name: 'Bermuda gastada', price: 35000, watermark: 'BRM', category: 'bermudas', noColors: true, sizes: ['42', '44', '46'], outOfStock: ['42', '46'], images: ['img/berm-gas-1.png','img/berm-gas-2.png'] },
     'bermuda-azul': { brand: 'Bermudas', name: 'Bermuda azul', price: 35000, watermark: 'BRM', category: 'bermudas', noColors: true, sizes: ['42', '44', '46'], images: ['img/berm-azul-1.png','img/berm-azul-2.png'] },
     'bermuda-azul-lavado': { brand: 'Bermudas', name: 'Bermuda azul lavado', price: 35000, watermark: 'BRM', category: 'bermudas', noColors: true, sizes: ['40', '44', '46'], images: ['img/berm-azul-lav-1.png','img/berm-azul-lav-2.png'] },
     'bermuda-skeleton': { brand: 'Bermudas', name: 'Bermuda skeleton', price: 30000, watermark: 'BRM', category: 'bermudas', noColors: true, sizes: ['44', '46'], images: ['img/berm-skel-1.png','img/berm-skel-2.png'] },
@@ -1139,8 +1139,8 @@ document.addEventListener('DOMContentLoaded', () => {
       'Azul': ['L', 'XL'],
       'Rojo': [],
       'Regular': {
-        'Negro': ['L', 'M'],
-        'Blanco': ['M', 'L'],
+        'Negro': ['L', 'M', 'XL'],
+        'Blanco': ['S', 'M', 'L', 'XL'],
         'Azul': ['M', 'L', 'XL'],
         'Rojo': ['S']
       }
@@ -1152,8 +1152,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     shorts: {
       'Normal': {
-        'Negro': ['1', '3', '4'],
-        'Gris': ['1', '3', '4'],
+        'Negro': ['1', '3', '4', '5'],
+        'Gris': ['1'],
         'Rojo': ['1', '2', '3']
       },
       '3/4': {
