@@ -1143,6 +1143,10 @@ document.addEventListener('DOMContentLoaded', () => {
         'Blanco': ['S', 'M', 'L', 'XL'],
         'Azul': ['M', 'L', 'XL'],
         'Rojo': ['S']
+      },
+      'Musculosa': {
+        'Negro': ['S'],
+        'Blanco': ['S']
       }
     },
     camperas: {
@@ -1215,25 +1219,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (product && product.category === 'remeras') {
-      if (corteName === 'Boxy') {
+      if (['Boxy', 'Oversize', 'Musculosa'].indexOf(corteName) !== -1) {
         btns.forEach(b => {
           const c = b.dataset.color;
           if (c === 'Rojo' || c === 'Azul') {
             b.classList.add('color-btn--disabled');
             b.disabled = true;
             b.setAttribute('aria-disabled', 'true');
-            b.title = c + ' no disponible en corte Boxy';
-          }
-        });
-      }
-      if (corteName === 'Oversize') {
-        btns.forEach(b => {
-          const c = b.dataset.color;
-          if (c === 'Rojo' || c === 'Azul') {
-            b.classList.add('color-btn--disabled');
-            b.disabled = true;
-            b.setAttribute('aria-disabled', 'true');
-            b.title = c + ' no disponible en corte Oversize';
+            b.title = c + ' no disponible en corte ' + corteName;
           }
         });
       }
