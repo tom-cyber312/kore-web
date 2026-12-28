@@ -1152,9 +1152,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     },
     camperas: {
-      'Gris': ['2', '4'],
+      'Gris': [],
       'Blanco': ['2', '3', '4'],
-      'Rojo': ['2', '3']
+      'Rojo': []
     },
     shorts: {
       'Normal': {
