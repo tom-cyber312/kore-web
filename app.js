@@ -1102,7 +1102,6 @@ document.addEventListener('DOMContentLoaded', () => {
     ],
     pantalones: [
       { name: 'Negro', bg: '#1a1a1a', border: '1px solid #555' },
-      { name: 'Blanco', bg: '#f5f5f5', border: '1px solid #333' },
       { name: 'Gris', bg: '#888', border: 'none' },
       { name: 'Rosa Bebé', bg: '#f8bbd0', border: 'none' }
     ],
@@ -1141,7 +1140,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'Azul': ['L', 'XL'],
       'Rojo': [],
       'Regular': {
-        'Negro': ['L', 'M', 'XL'],
+        'Negro': ['S', 'L', 'M', 'XL'],
         'Blanco': ['S', 'M', 'L', 'XL'],
         'Azul': ['M', 'L', 'XL'],
         'Rojo': ['S']
