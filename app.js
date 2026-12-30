@@ -161,11 +161,11 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentSubfilter = null;
 
   const subcategories = {
-    remeras: ['jordan', 'nike', 'corteiz', 'supreme', 'adidas', 'lacoste', 'calvin-klein', 'bape', 'trapstar', 'hellstar', 'nocta', 'chrome-heart', 'syna', 'comme-des-garcons', 'acne-studios', 'maison-margiela', 'dog-running', 'essentials'],
+    remeras: ['drop-06', 'jordan', 'nike', 'corteiz', 'supreme', 'adidas', 'lacoste', 'calvin-klein', 'bape', 'trapstar', 'hellstar', 'nocta', 'chrome-heart', 'syna', 'comme-des-garcons', 'acne-studios', 'maison-margiela', 'dog-running', 'essentials'],
     pantalones: ['drop-04', 'chrome-heart', 'hellstar', 'trapstar', 'nocta', 'corteiz', 'essentials', 'maison-margiela', 'acne-studios', 'comme-des-garcons', 'dog-running', 'nike', 'bape'],
     camperas: ['drop-04', 'chrome-heart', 'hellstar', 'trapstar', 'nocta', 'corteiz', 'jordan', 'nike', 'adidas', 'maison-margiela', 'comme-des-garcons', 'acne-studios', 'essentials', 'bape'],
     basicos: ['remeras', 'pantalones', 'camperas', 'shorts', 'musculosas'],
-    shorts: ['doble-cintura', 'nike', 'nike-x-stussy', 'adidas', 'dog-running', 'acne-studios', 'essentials', 'maison-margiela', 'comme-des-garcons', 'syna', 'corteiz', 'bape'],
+    shorts: ['drop-06', 'doble-cintura', 'nike', 'nike-x-stussy', 'adidas', 'dog-running', 'acne-studios', 'essentials', 'maison-margiela', 'comme-des-garcons', 'syna', 'corteiz', 'bape'],
     bermudas: ['bermudas'],
     gorras: ['supreme', 'chrome-heart'],
     medias: ['nike', 'adidas', 'original']
@@ -173,6 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const subcategoryLabels = {
     'drop-04': 'Drop 04',
+    'drop-06': 'Drop 06',
     'jordan': 'Jordan',
     'nike': 'Nike',
     'corteiz': 'Corteiz',
@@ -910,6 +911,12 @@ document.addEventListener('DOMContentLoaded', () => {
   'medias-nike-g5': { brand: 'Nike', name: 'Medias Nike g5', price: 18000, watermark: 'NK', category: 'medias', noColors: true, noSize: true, sizes: ['Único'], images: ['img/med-nik-g5-1.png'] },
   'medias-adidas-g5': { brand: 'Adidas', name: 'Medias Adidas g5', price: 18000, watermark: 'ADI', category: 'medias', noColors: true, noSize: true, sizes: ['Único'], outOfStock: ['Único'], images: ['img/med-adi-g5-1.png'] },
   'medias-original': { brand: 'Medias', name: 'Medias calidad original', price: 18000, watermark: 'MED', category: 'medias', noSize: true, sizes: ['Único'], hasMarca: true, marcas: ['Nike', 'Adidas'], marcasOutOfStock: ['Nike'], outOfStock: ['Único'], colors: [{ name: 'Negro', bg: '#1a1a1a', border: '1px solid #555' }, { name: 'Blanco', bg: '#ffffff', border: '1px solid #333' }], images: ['img/med-orig-1.png'] },
+    'd06-china-shorts': { brand: 'Drop 06', name: 'Shorts china', price: 20500, watermark: 'D06', category: 'shorts', images: ['img/d06-china-shorts-1.jpg','img/d06-china-shorts-2.jpg','img/d06-china-shorts-3.jpg'] },
+    'd06-antagonist-shorts': { brand: 'Drop 06', name: 'Shorts antagonist', price: 20500, watermark: 'D06', category: 'shorts', images: ['img/d06-antag-shorts-1.jpg','img/d06-antag-shorts-2.jpg','img/d06-antag-shorts-3.jpg','img/d06-antag-shorts-4.jpg'] },
+    'd06-chrome-hearts-shorts': { brand: 'Drop 06', name: 'Shorts Chrome Hearts', price: 20500, watermark: 'D06', category: 'shorts', images: ['img/d06-ch-shorts-1.jpg','img/d06-ch-shorts-2.jpg','img/d06-ch-shorts-3.jpg','img/d06-ch-shorts-4.jpg'] },
+    'd06-ak47-shorts': { brand: 'Drop 06', name: 'Shorts AK47', price: 20500, watermark: 'D06', category: 'shorts', images: ['img/d06-ak47-shorts-1.jpg','img/d06-ak47-shorts-2.jpg','img/d06-ak47-shorts-3.jpg','img/d06-ak47-shorts-4.jpg'] },
+    'd06-swag-shorts': { brand: 'Drop 06', name: 'Shorts swag', price: 20500, watermark: 'D06', category: 'shorts', images: ['img/d06-swag-shorts-1.jpg','img/d06-swag-shorts-2.jpg','img/d06-swag-shorts-3.jpg','img/d06-swag-shorts-4.jpg'] },
+    'd06-no-future-shorts': { brand: 'Drop 06', name: 'Shorts no future', price: 20500, watermark: 'D06', category: 'shorts', images: ['img/d06-nofut-shorts-1.jpg','img/d06-nofut-shorts-2.jpg','img/d06-nofut-shorts-3.jpg','img/d06-nofut-shorts-4.jpg'] },
     'short-doble-negro': { brand: 'Shorts', name: 'Short doble cintura negro', price: 28000, watermark: 'SHT', category: 'shorts', noCorte: true, noColors: true, fixedColor: 'Negro', outOfStock: ['1'], images: ['img/short-dob-neg-1.png','img/short-dob-neg-2.png'] },
     'short-doble-gris': { brand: 'Shorts', name: 'Short doble cintura gris', price: 28000, watermark: 'SHT', category: 'shorts', noCorte: true, noColors: true, fixedColor: 'Gris', outOfStock: ['1'], images: ['img/short-dob-gris-1.png','img/short-dob-gris-2.png'] },
     'short-doble-blanco': { brand: 'Shorts', name: 'Short doble cintura blanca', price: 28000, watermark: 'SHT', category: 'shorts', noCorte: true, noColors: true, fixedColor: 'Blanco', outOfStock: ['1'], images: ['img/short-dob-blan-1.png'] },
@@ -1048,6 +1055,26 @@ document.addEventListener('DOMContentLoaded', () => {
     'chrome-rosado-jkt': { brand: 'Chrome Heart', name: 'Chrome Hearts rosado', price: 34000, watermark: 'CH', category: 'camperas', images: ['img/chr-ros-jkt-1.webp','img/chr-ros-jkt-2.webp','img/chr-ros-jkt-3.webp','img/chr-ros-jkt-4.webp','img/chr-ros-jkt-5.webp','img/chr-ros-jkt-6.webp','img/chr-ros-jkt-7.webp'], hasPecho: true, pechos: [{ name: 'Sin', add: 0 }, { name: 'Con', add: 0 }], hasMangas: true, mangas: [{ name: 'Sin', add: 0 }, { name: 'Negro', add: 2500 }, { name: 'Gris', add: 2500 }], hasEspalda: true, espaldas: [{ name: 'Sin', add: 0 }, { name: 'Con', add: 2000 }], hasDisenoColor: true, disenoColors: [{ name: 'Negro', bg: '#1a1a1a', border: 'none' }, { name: 'Blanco', bg: '#ffffff', border: '#ccc' }] },
     'chrome-jkt': { brand: 'Chrome Heart', name: 'Chrome Hearts', price: 34000, watermark: 'CH', category: 'camperas', images: ['img/chr-jkt-1.webp','img/chr-jkt-2.webp','img/chr-jkt-3.webp','img/chr-jkt-4.webp','img/chr-jkt-5.webp','img/chr-jkt-6.webp','img/chr-jkt-7.webp','img/chr-jkt-8.webp'], hasPecho: true, pechos: [{ name: 'Sin', add: 0 }, { name: 'Con', add: 0 }], hasEspalda: true, espaldas: [{ name: 'Sin', add: 0 }, { name: 'Con', add: 2000 }] },
     'basicos-rem': { brand: 'Basicos', name: 'Remeras', price: 15000, watermark: 'BSC', category: 'basicos', images: ['img/bsc-rem-1.webp','img/bsc-rem-2.webp','img/bsc-rem-3.webp','img/bsc-rem-4.webp'] },
+    'd06-rosario-rem': { brand: 'Drop 06', name: 'Remera rosario', price: 19500, watermark: 'D06', category: 'remeras', images: ['img/d06-rosario-rem-1.jpg','img/d06-rosario-rem-2.jpg','img/d06-rosario-rem-3.jpg','img/d06-rosario-rem-4.jpg'] },
+    'd06-glock-rem': { brand: 'Drop 06', name: 'Remera glock', price: 19500, watermark: 'D06', category: 'remeras', images: ['img/d06-glock-rem-1.jpg','img/d06-glock-rem-2.jpg','img/d06-glock-rem-3.jpg','img/d06-glock-rem-4.jpg'] },
+    'd06-glock-neon-rem': { brand: 'Drop 06', name: 'Remera glock neon', price: 19500, watermark: 'D06', category: 'remeras', images: ['img/d06-glockneon-rem-1.jpg','img/d06-glockneon-rem-2.jpg','img/d06-glockneon-rem-3.jpg'] },
+    'd06-shot-rem': { brand: 'Drop 06', name: 'Remera shot', price: 19500, watermark: 'D06', category: 'remeras', images: ['img/d06-shot-rem-1.jpg','img/d06-shot-rem-2.jpg','img/d06-shot-rem-3.jpg','img/d06-shot-rem-4.jpg'] },
+    'd06-usa-rem': { brand: 'Drop 06', name: 'Remera USA', price: 19500, watermark: 'D06', category: 'remeras', images: ['img/d06-usa-rem-1.jpg','img/d06-usa-rem-2.jpg','img/d06-usa-rem-3.jpg','img/d06-usa-rem-4.jpg'] },
+    'd06-arabe-rem': { brand: 'Drop 06', name: 'Remera arabe', price: 19500, watermark: 'D06', category: 'remeras', images: ['img/d06-arabe-rem-1.jpg','img/d06-arabe-rem-2.jpg','img/d06-arabe-rem-3.jpg','img/d06-arabe-rem-4.jpg'] },
+    'd06-bape-china-rem': { brand: 'Drop 06', name: 'Remera Bape china', price: 19500, watermark: 'D06', category: 'remeras', images: ['img/d06-bapechina-rem-1.jpg','img/d06-bapechina-rem-2.jpg','img/d06-bapechina-rem-3.jpg','img/d06-bapechina-rem-4.jpg'] },
+    'd06-no-future-rem': { brand: 'Drop 06', name: 'Remera no future', price: 19500, watermark: 'D06', category: 'remeras', images: ['img/d06-nofut-rem-1.jpg','img/d06-nofut-rem-2.jpg','img/d06-nofut-rem-3.jpg','img/d06-nofut-rem-4.jpg'] },
+    'd06-cruz-rem': { brand: 'Drop 06', name: 'Remera cruz', price: 19500, watermark: 'D06', category: 'remeras', images: ['img/d06-cruz-rem-1.jpg','img/d06-cruz-rem-2.jpg','img/d06-cruz-rem-3.jpg','img/d06-cruz-rem-4.jpg'] },
+    'd06-stt-libertad-rem': { brand: 'Drop 06', name: 'Remera stt libertad', price: 19500, watermark: 'D06', category: 'remeras', images: ['img/d06-stt-rem-1.jpg','img/d06-stt-rem-2.jpg','img/d06-stt-rem-3.jpg'] },
+    'd06-swag-rem': { brand: 'Drop 06', name: 'Remera swag', price: 19500, watermark: 'D06', category: 'remeras', images: ['img/d06-swag-rem-1.jpg','img/d06-swag-rem-2.jpg','img/d06-swag-rem-3.jpg','img/d06-swag-rem-4.jpg'] },
+    'd06-lion-rem': { brand: 'Drop 06', name: 'Remera lion', price: 19500, watermark: 'D06', category: 'remeras', images: ['img/d06-lion-rem-1.jpg','img/d06-lion-rem-2.jpg','img/d06-lion-rem-3.jpg','img/d06-lion-rem-4.jpg'] },
+    'd06-arabe-2-rem': { brand: 'Drop 06', name: 'Remera arabe 2', price: 19500, watermark: 'D06', category: 'remeras', images: ['img/d06-arabe2-rem-1.jpg','img/d06-arabe2-rem-2.jpg','img/d06-arabe2-rem-3.jpg','img/d06-arabe2-rem-4.jpg'] },
+    'd06-ak47-rem': { brand: 'Drop 06', name: 'Remera AK47', price: 19500, watermark: 'D06', category: 'remeras', images: ['img/d06-ak47-rem-1.jpg','img/d06-ak47-rem-2.jpg','img/d06-ak47-rem-3.jpg','img/d06-ak47-rem-4.jpg'] },
+    'd06-ak47-ltrl-rem': { brand: 'Drop 06', name: 'Remera AK47 ltrl', price: 19500, watermark: 'D06', category: 'remeras', images: ['img/d06-ak47ltrl-rem-1.jpg','img/d06-ak47ltrl-rem-2.jpg','img/d06-ak47ltrl-rem-3.jpg'] },
+    'd06-uk-rem': { brand: 'Drop 06', name: 'Remera UK', price: 19500, watermark: 'D06', category: 'remeras', images: ['img/d06-uk-rem-1.jpg'] },
+    'd06-smoke-rem': { brand: 'Drop 06', name: 'Remera smoke', price: 19500, watermark: 'D06', category: 'remeras', images: ['img/d06-smoke-rem-1.jpg','img/d06-smoke-rem-2.jpg','img/d06-smoke-rem-3.jpg','img/d06-smoke-rem-4.jpg'] },
+    'd06-horse-rem': { brand: 'Drop 06', name: 'Remera horse', price: 19500, watermark: 'D06', category: 'remeras', images: ['img/d06-horse-rem-1.jpg','img/d06-horse-rem-2.jpg','img/d06-horse-rem-3.jpg','img/d06-horse-rem-4.jpg'] },
+    'd06-chrome-hearts-ctd-rem': { brand: 'Drop 06', name: 'Remera Chrome Hearts ctd', price: 19500, watermark: 'D06', category: 'remeras', images: ['img/d06-chctd-rem-1.jpg','img/d06-chctd-rem-2.jpg','img/d06-chctd-rem-3.jpg','img/d06-chctd-rem-4.jpg'] },
+    'd06-letras-chinas-rem': { brand: 'Drop 06', name: 'Remera letras chinas', price: 19500, watermark: 'D06', category: 'remeras', images: ['img/d06-letras-rem-1.jpg','img/d06-letras-rem-2.jpg','img/d06-letras-rem-3.jpg'] },
     'basicos-musc': { brand: 'Basicos', name: 'Musculosas', price: 15000, watermark: 'BSC', category: 'basicos', sizes: ['S', 'M', 'L', 'XL'], outOfStock: ['S'], colors: [{ name: 'Negro', bg: '#1a1a1a', border: '1px solid #555' }, { name: 'Blanco', bg: '#f5f5f5', border: '1px solid #333' }], images: ['img/bsc-musc-1.png','img/bsc-musc-2.png'] },
     'basicos-jkt': { brand: 'Basicos', name: 'Camperas', price: 30000, watermark: 'BSC', category: 'basicos', images: ['img/bsc-jkt-1.webp','img/bsc-jkt-2.webp','img/bsc-jkt-3.webp','img/bsc-jkt-4.webp'], colors: [{ name: 'Negro', bg: '#1a1a1a', border: '1px solid #555' }, { name: 'Gris', bg: '#888', border: 'none' }, { name: 'Blanco', bg: '#f5f5f5', border: '1px solid #333' }, { name: 'Rosado', bg: '#f8bbd0', border: 'none' }, { name: 'Rojo', bg: '#e53935', border: 'none' }] },
     'basicos-pant': { brand: 'Basicos', name: 'Pantalones', price: 25000, watermark: 'BSC', category: 'basicos', images: ['img/bsc-pant-1.webp','img/bsc-pant-2.webp','img/bsc-pant-3.webp','img/bsc-pant-4.webp'], colors: [{ name: 'Negro', bg: '#1a1a1a', border: '1px solid #555' }, { name: 'Gris', bg: '#888', border: 'none' }, { name: 'Blanco', bg: '#f5f5f5', border: '1px solid #333' }, { name: 'Rosado', bg: '#f8bbd0', border: 'none' }] },
@@ -1140,10 +1167,10 @@ document.addEventListener('DOMContentLoaded', () => {
       'Azul': ['L', 'XL'],
       'Rojo': [],
       'Regular': {
-        'Negro': ['S', 'L', 'M', 'XL'],
-        'Blanco': ['S', 'M', 'L', 'XL'],
+        'Negro': [],
+        'Blanco': [],
         'Azul': ['M', 'L', 'XL'],
-        'Rojo': ['S']
+        'Rojo': []
       },
       'Musculosa': {
         'Negro': ['S'],
@@ -1157,7 +1184,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     shorts: {
       'Normal': {
-        'Negro': ['1', '2', '3', '4', '5'],
+        'Negro': ['1', '5'],
         'Gris': ['1'],
         'Rojo': ['1', '2', '3']
       },
@@ -1165,7 +1192,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'Negro': ['1'],
         'Gris': ['1'],
         'Rosado': ['1'],
-        'Rojo': ['1', '2', '3']
+        'Rojo': ['1', '2']
       }
     }
   };
