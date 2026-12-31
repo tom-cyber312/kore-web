@@ -1054,7 +1054,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'chrome-gris-jkt': { brand: 'Chrome Heart', name: 'Chrome Hearts gris', price: 34000, watermark: 'CH', category: 'camperas', images: ['img/chr-gris-jkt-2.webp','img/chr-gris-jkt-1.webp','img/chr-gris-jkt-3.webp','img/chr-gris-jkt-4.webp','img/chr-gris-jkt-5.webp','img/chr-gris-jkt-6.webp','img/chr-gris-jkt-7.webp'], hasPecho: true, pechos: [{ name: 'Sin', add: 0 }, { name: 'Con', add: 0 }], hasMangas: true, mangas: [{ name: 'Sin', add: 0 }, { name: 'Negro', add: 2500 }, { name: 'Gris', add: 2500 }], hasEspalda: true, espaldas: [{ name: 'Sin', add: 0 }, { name: 'Con', add: 2000 }], hasDisenoColor: true, disenoColors: [{ name: 'Negro', bg: '#1a1a1a', border: 'none' }, { name: 'Blanco', bg: '#ffffff', border: '#ccc' }] },
     'chrome-rosado-jkt': { brand: 'Chrome Heart', name: 'Chrome Hearts rosado', price: 34000, watermark: 'CH', category: 'camperas', images: ['img/chr-ros-jkt-1.webp','img/chr-ros-jkt-2.webp','img/chr-ros-jkt-3.webp','img/chr-ros-jkt-4.webp','img/chr-ros-jkt-5.webp','img/chr-ros-jkt-6.webp','img/chr-ros-jkt-7.webp'], hasPecho: true, pechos: [{ name: 'Sin', add: 0 }, { name: 'Con', add: 0 }], hasMangas: true, mangas: [{ name: 'Sin', add: 0 }, { name: 'Negro', add: 2500 }, { name: 'Gris', add: 2500 }], hasEspalda: true, espaldas: [{ name: 'Sin', add: 0 }, { name: 'Con', add: 2000 }], hasDisenoColor: true, disenoColors: [{ name: 'Negro', bg: '#1a1a1a', border: 'none' }, { name: 'Blanco', bg: '#ffffff', border: '#ccc' }] },
     'chrome-jkt': { brand: 'Chrome Heart', name: 'Chrome Hearts', price: 34000, watermark: 'CH', category: 'camperas', images: ['img/chr-jkt-1.webp','img/chr-jkt-2.webp','img/chr-jkt-3.webp','img/chr-jkt-4.webp','img/chr-jkt-5.webp','img/chr-jkt-6.webp','img/chr-jkt-7.webp','img/chr-jkt-8.webp'], hasPecho: true, pechos: [{ name: 'Sin', add: 0 }, { name: 'Con', add: 0 }], hasEspalda: true, espaldas: [{ name: 'Sin', add: 0 }, { name: 'Con', add: 2000 }] },
-    'basicos-rem': { brand: 'Basicos', name: 'Remeras', price: 15000, watermark: 'BSC', category: 'basicos', images: ['img/bsc-rem-1.webp','img/bsc-rem-2.webp','img/bsc-rem-3.webp','img/bsc-rem-4.webp'] },
+    'basicos-rem': { brand: 'Basicos', name: 'Remeras', price: 15000, watermark: 'BSC', category: 'basicos', images: ['img/bsc-rem-1.webp','img/bsc-rem-2.webp','img/bsc-rem-3.webp','img/bsc-rem-4.webp'], stockByColor: { 'Azul': ['M', 'L', 'XL'] } },
     'd06-rosario-rem': { brand: 'Drop 06', name: 'Remera rosario', price: 19500, watermark: 'D06', category: 'remeras', images: ['img/d06-rosario-rem-1.jpg','img/d06-rosario-rem-2.jpg','img/d06-rosario-rem-3.jpg','img/d06-rosario-rem-4.jpg'] },
     'd06-glock-rem': { brand: 'Drop 06', name: 'Remera glock', price: 19500, watermark: 'D06', category: 'remeras', images: ['img/d06-glock-rem-1.jpg','img/d06-glock-rem-2.jpg','img/d06-glock-rem-3.jpg','img/d06-glock-rem-4.jpg'] },
     'd06-glock-neon-rem': { brand: 'Drop 06', name: 'Remera glock neon', price: 19500, watermark: 'D06', category: 'remeras', images: ['img/d06-glockneon-rem-1.jpg','img/d06-glockneon-rem-2.jpg','img/d06-glockneon-rem-3.jpg'] },
@@ -1077,7 +1077,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'd06-letras-chinas-rem': { brand: 'Drop 06', name: 'Remera letras chinas', price: 19500, watermark: 'D06', category: 'remeras', images: ['img/d06-letras-rem-1.jpg','img/d06-letras-rem-2.jpg','img/d06-letras-rem-3.jpg'] },
     'basicos-musc': { brand: 'Basicos', name: 'Musculosas', price: 15000, watermark: 'BSC', category: 'basicos', sizes: ['S', 'M', 'L', 'XL'], outOfStock: ['S'], colors: [{ name: 'Negro', bg: '#1a1a1a', border: '1px solid #555' }, { name: 'Blanco', bg: '#f5f5f5', border: '1px solid #333' }], images: ['img/bsc-musc-1.png','img/bsc-musc-2.png'] },
     'basicos-jkt': { brand: 'Basicos', name: 'Camperas', price: 30000, watermark: 'BSC', category: 'basicos', images: ['img/bsc-jkt-1.webp','img/bsc-jkt-2.webp','img/bsc-jkt-3.webp','img/bsc-jkt-4.webp'], colors: [{ name: 'Negro', bg: '#1a1a1a', border: '1px solid #555' }, { name: 'Gris', bg: '#888', border: 'none' }, { name: 'Blanco', bg: '#f5f5f5', border: '1px solid #333' }, { name: 'Rosado', bg: '#f8bbd0', border: 'none' }, { name: 'Rojo', bg: '#e53935', border: 'none' }] },
-    'basicos-pant': { brand: 'Basicos', name: 'Pantalones', price: 25000, watermark: 'BSC', category: 'basicos', images: ['img/bsc-pant-1.webp','img/bsc-pant-2.webp','img/bsc-pant-3.webp','img/bsc-pant-4.webp'], colors: [{ name: 'Negro', bg: '#1a1a1a', border: '1px solid #555' }, { name: 'Gris', bg: '#888', border: 'none' }, { name: 'Blanco', bg: '#f5f5f5', border: '1px solid #333' }, { name: 'Rosado', bg: '#f8bbd0', border: 'none' }] },
+    'basicos-pant': { brand: 'Basicos', name: 'Pantalones', price: 25000, watermark: 'BSC', category: 'basicos', images: ['img/bsc-pant-1.webp','img/bsc-pant-2.webp','img/bsc-pant-3.webp','img/bsc-pant-4.webp'], colors: [{ name: 'Negro', bg: '#1a1a1a', border: '1px solid #555' }, { name: 'Gris', bg: '#888', border: 'none' }, { name: 'Blanco', bg: '#f5f5f5', border: '1px solid #333' }, { name: 'Rosado', bg: '#f8bbd0', border: 'none' }], stockByColor: { 'Blanco': ['S', 'M', 'L', 'XL', 'XXL'] } },
     'jordan-retro-jkt': { brand: 'Jordan', name: 'Jordan retro', price: 34700, watermark: 'JRD', category: 'camperas', images: ['img/jrd-retro-jkt-1.webp','img/jrd-retro-jkt-2.webp','img/jrd-retro-jkt-3.webp','img/jrd-retro-jkt-4.webp'] },
     'jordan-glitch-jkt': { brand: 'Jordan', name: 'Jordan glich', price: 34900, watermark: 'JRD', category: 'camperas', images: ['img/jrd-glitch-jkt-1.webp','img/jrd-glitch-jkt-2.webp','img/jrd-glitch-jkt-3.webp','img/jrd-glitch-jkt-4.webp'] },
     'jordan-jkt': { brand: 'Jordan', name: 'Jordan', price: 35100, watermark: 'JRD', category: 'camperas', images: ['img/jrd-jkt-1.webp','img/jrd-jkt-2.webp','img/jrd-jkt-3.webp','img/jrd-jkt-4.webp'] },
@@ -1175,6 +1175,19 @@ document.addEventListener('DOMContentLoaded', () => {
       'Musculosa': {
         'Negro': ['S'],
         'Blanco': ['S']
+      }
+    },
+    basicos: {
+      'Normal': {
+        'Negro': ['S', 'M'],
+        'Gris': ['S', 'M'],
+        'Rojo': []
+      },
+      '3/4': {
+        'Negro': [],
+        'Gris': [],
+        'Rosado': [],
+        'Rojo': ['S', 'M', 'XXL']
       }
     },
     camperas: {
@@ -1834,15 +1847,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function getUnavailableSizes(product, colorName, corteName) {
     const unavailable = [...((product && product.outOfStock) || [])];
-    const rules = STOCK_RULES[product && product.category] || ((product && product.hasCorte) ? STOCK_RULES.shorts : null);
-    if (!rules) return unavailable;
-    const colorRule = colorName && rules[colorName];
-    if (Array.isArray(colorRule)) unavailable.push(...colorRule);
-    if (colorName && rules[corteName] && Array.isArray(rules[corteName][colorName])) {
-      unavailable.push(...rules[corteName][colorName]);
-    } else if (corteName && typeof rules[corteName] === 'object' && !Array.isArray(rules[corteName])) {
-      const rc = rules[corteName][colorName];
-      if (Array.isArray(rc)) unavailable.push(...rc);
+    const rules = (product && product.stockRules) || STOCK_RULES[product && product.category] || ((product && product.hasCorte) ? STOCK_RULES.shorts : null);
+    if (rules) {
+      const colorRule = colorName && rules[colorName];
+      if (Array.isArray(colorRule)) unavailable.push(...colorRule);
+      if (colorName && rules[corteName] && Array.isArray(rules[corteName][colorName])) {
+        unavailable.push(...rules[corteName][colorName]);
+      } else if (corteName && typeof rules[corteName] === 'object' && !Array.isArray(rules[corteName])) {
+        const rc = rules[corteName][colorName];
+        if (Array.isArray(rc)) unavailable.push(...rc);
+      }
+    }
+    if (product && product.stockByColor && colorName && Array.isArray(product.stockByColor[colorName])) {
+      unavailable.push(...product.stockByColor[colorName]);
     }
     return [...new Set(unavailable)];
   }
