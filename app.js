@@ -1184,7 +1184,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     shorts: {
       'Normal': {
-        'Negro': ['1', '5'],
+        'Negro': ['1', '2', '5'],
         'Gris': ['1'],
         'Rojo': ['1', '2', '3']
       },
