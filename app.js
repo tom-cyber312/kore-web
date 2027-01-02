@@ -1168,7 +1168,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'Azul': ['L', 'XL'],
       'Rojo': [],
       'Regular': {
-        'Negro': [],
+        'Negro': ['XL'],
         'Blanco': [],
         'Azul': ['M', 'L', 'XL'],
         'Rojo': []
